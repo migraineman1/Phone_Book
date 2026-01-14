@@ -12,6 +12,23 @@ fun findValue(list: MutableList<List<String>>, value: String): Boolean {
     return false
 }
 
+fun createHashTable(list: MutableList<List<String>>): Map<String, Int> {
+    val hashTable = mutableMapOf<String, Int>()
+    for (index in 1 until list.size) {
+        val name = list[index][1]
+        hashTable[name] = index
+    }
+    return hashTable
+}
+
+fun hashSearch(table: Map<String, Int>, names: MutableList<String>): Int {
+    var counter = 0
+    for (name in names) {
+        if (table.containsKey(name)) counter++
+    }
+    return counter
+}
+
 fun quickSort(list: List<List<String>>): List<List<String>> {
     val (lowList, highList) = list.partition { it[1] < list[0][1] }
     if (lowList.size <= 1 && highList.size <= 1) return list
@@ -174,6 +191,29 @@ fun main() {
         milliseconds = sortDuration % 1000
         println("Sorting time: $minutes min. $seconds sec. $milliseconds ms.")
         searchDuration = endTime - endSortTime
+        minutes = searchDuration / 60000
+        seconds = (searchDuration % 60000) / 1000
+        milliseconds = searchDuration % 1000
+        println("Searching time: $minutes min. $seconds sec. $milliseconds ms.")
+
+        println("Start searching (hash table)...")
+        startTime = System.currentTimeMillis()
+        val hashTable = createHashTable(directory)
+        val endCreateTime = System.currentTimeMillis()
+        val createDuration = endCreateTime - startTime
+        counter = hashSearch(hashTable, namesToSearch)
+        endTime = System.currentTimeMillis()
+        duration = endTime - startTime
+        minutes = duration / 60000
+        seconds = (duration % 60000) / 1000
+        milliseconds = duration % 1000
+        println("Found $counter / ${namesToSearch.size} entries.")
+        println("Time taken: $minutes min. $seconds sec. $milliseconds ms.")
+        minutes = createDuration / 60000
+        seconds = (createDuration % 60000) / 1000
+        milliseconds = createDuration % 1000
+        println("Creating time: $minutes min. $seconds sec. $milliseconds ms.")
+        searchDuration = endTime - endCreateTime
         minutes = searchDuration / 60000
         seconds = (searchDuration % 60000) / 1000
         milliseconds = searchDuration % 1000
